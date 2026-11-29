@@ -296,6 +296,189 @@ export default function Main() {
               </Typography>
             </Paper>
 
+            <Career />
+
+            <ServiceLaunch />
+
+            {/* Skills */}
+            <Paper
+              elevation={2}
+              sx={{
+                p: 4,
+                mt: { xs: 0 },
+                mb: { xs: 2, md: 4 },
+                bgcolor: "background.paper",
+              }}
+            >
+              <Typography
+                variant="h5"
+                component="h2"
+                sx={{
+                  mb: 3,
+                  fontWeight: weight.bold,
+                  pb: 2,
+                  borderBottom: "2px solid",
+                  borderColor: "primary.main",
+                }}
+              >
+                보유 기술
+              </Typography>
+              <Stack
+                spacing={2.5}
+                sx={{
+                  "@media print": {
+                    display: "block",
+                    "& > :not(style) ~ :not(style)": { mt: 0 },
+                  },
+                }}
+              >
+                {[
+                  {
+                    title: "Language",
+                    lines: [
+                      "Java / JavaScript / TypeScript",
+                      "Python / PHP (Legacy version 5.x)",
+                    ],
+                  },
+                  {
+                    title: "Framework / Library",
+                    lines: [
+                      "Back-end",
+                      "- Spring Boot / NestJS / FastAPI",
+                      "Front-end",
+                      "- React / Next.js / jQuery",
+                    ],
+                  },
+                  {
+                    title: "Tool",
+                    lines: [
+                      "Git / Postman / Apache JMeter / DBeaver",
+                      "Cursor / IntelliJ / VS Code",
+                    ],
+                  },
+                  {
+                    title: "Web Publishing",
+                    lines: [
+                      "HTML5 / CSS3 / JSP (Java Server Pages)",
+                      "Thymeleaf (Java Template Engine)",
+                      "Smarty (PHP Template Engine)",
+                    ],
+                  },
+                  {
+                    title: "OS",
+                    lines: ["macOS / Linux (Ubuntu) / Windows"],
+                  },
+                  {
+                    title: "Database",
+                    lines: ["Oracle / MySQL / PostgreSQL / AWS RDS"],
+                  },
+                  {
+                    title: "Cloud / DevOps",
+                    lines: [
+                      "AWS / Cloudflare / Nginx / Apache Tomcat",
+                      "Hyper-V (VM) / Kubernetes / Docker / Jenkins",
+                    ],
+                  },
+                  {
+                    title: "ETC",
+                    lines: ["SEO / GEO / i18n / Harness Engineering"],
+                  },
+                ].map((group) => (
+                  <Box
+                    key={group.title}
+                    sx={{
+                      "@media print": {
+                        breakInside: "auto",
+                        pageBreakInside: "auto",
+                        mb: 2,
+                      },
+                    }}
+                  >
+                    <Typography
+                      variant="h6"
+                      component="h3"
+                      sx={{
+                        mb: 0.5,
+                        color: "text.primary",
+                        fontWeight: weight.medium,
+                      }}
+                    >
+                      {group.title}
+                    </Typography>
+                    <Box sx={{ pl: 2 }}>
+                      {group.lines.map((line) => {
+                        const isGroupLabel =
+                          line === "Back-end" || line === "Front-end";
+                        return (
+                          <Typography
+                            key={line}
+                            variant="body1"
+                            sx={{
+                              lineHeight: 1.7,
+                              ...(isGroupLabel && {
+                                color: "text.secondary",
+                                fontWeight: weight.medium,
+                              }),
+                            }}
+                          >
+                            {line}
+                          </Typography>
+                        );
+                      })}
+                    </Box>
+                  </Box>
+                ))}
+              </Stack>
+            </Paper>
+
+            <Projects />
+
+            {/* 수상 경력 */}
+            <Paper
+              elevation={2}
+              sx={{
+                p: 4,
+                mt: { xs: 0 },
+                mb: { xs: 2, md: 4 },
+                bgcolor: "background.paper",
+                "@media print": { breakInside: "auto", pageBreakInside: "auto" },
+              }}
+            >
+              <Typography
+                variant="h5"
+                component="h2"
+                sx={{
+                  mb: 3,
+                  fontWeight: weight.bold,
+                  pb: 2,
+                  borderBottom: "2px solid",
+                  borderColor: "primary.main",
+                }}
+              >
+                수상 경력
+              </Typography>
+              <Stack spacing={1.5}>
+                <Box>
+                  <Typography
+                    variant="h6"
+                    sx={{ mb: 0.5, fontWeight: weight.medium }}
+                  >
+                    애드테크 은상
+                  </Typography>
+                  <Typography
+                    variant="body1"
+                    sx={{ mb: 0.5, color: "text.secondary" }}
+                  >
+                    AI기술을 활용한 디지털마케팅플랫폼, KeyDig (2022)
+                    <br />
+                    (사)한국디지털광고협회
+                  </Typography>
+                </Box>
+              </Stack>
+            </Paper>
+
+            <Advisory />
+
             {/* 학력 */}
             <Paper
               elevation={2}
@@ -352,11 +535,12 @@ export default function Main() {
 
             {/* 병역 사항 */}
             <Paper
+              id="military"
               elevation={2}
               sx={{
                 p: 4,
                 mt: { xs: 0 },
-                mb: { xs: 2, md: 4 },
+                mb: 0,
                 bgcolor: "background.paper",
                 "@media print": { breakInside: "auto", pageBreakInside: "auto" },
               }}
@@ -449,189 +633,6 @@ export default function Main() {
                 </Box>
               </Stack>
             </Paper>
-
-            {/* 수상 경력 */}
-            <Paper
-              elevation={2}
-              sx={{
-                p: 4,
-                mt: { xs: 0 },
-                mb: { xs: 2, md: 4 },
-                bgcolor: "background.paper",
-                "@media print": { breakInside: "auto", pageBreakInside: "auto" },
-              }}
-            >
-              <Typography
-                variant="h5"
-                component="h2"
-                sx={{
-                  mb: 3,
-                  fontWeight: weight.bold,
-                  pb: 2,
-                  borderBottom: "2px solid",
-                  borderColor: "primary.main",
-                }}
-              >
-                수상 경력
-              </Typography>
-              <Stack spacing={1.5}>
-                <Box>
-                  <Typography
-                    variant="h6"
-                    sx={{ mb: 0.5, fontWeight: weight.medium }}
-                  >
-                    애드테크 은상
-                  </Typography>
-                  <Typography
-                    variant="body1"
-                    sx={{ mb: 0.5, color: "text.secondary" }}
-                  >
-                    AI기술을 활용한 디지털마케팅플랫폼, KeyDig (2022)
-                    <br />
-                    (사)한국디지털광고협회
-                  </Typography>
-                </Box>
-              </Stack>
-            </Paper>
-
-            <Advisory />
-
-            <Career />
-
-            <ServiceLaunch />
-
-            {/* Skills */}
-            <Paper
-              elevation={2}
-              sx={{
-                p: 4,
-                mt: { xs: 0 },
-                mb: { xs: 2, md: 4 },
-                bgcolor: "background.paper",
-              }}
-            >
-              <Typography
-                variant="h5"
-                component="h2"
-                sx={{
-                  mb: 3,
-                  fontWeight: weight.bold,
-                  pb: 2,
-                  borderBottom: "2px solid",
-                  borderColor: "primary.main",
-                }}
-              >
-                보유 기술
-              </Typography>
-              <Stack
-                spacing={2.5}
-                sx={{
-                  "@media print": {
-                    display: "block",
-                    "& > :not(style) ~ :not(style)": { mt: 0 },
-                  },
-                }}
-              >
-                {[
-                  {
-                    title: "Language",
-                    lines: [
-                      "Java / JavaScript / TypeScript",
-                      "Python / PHP (Legacy version 5.x)",
-                    ],
-                  },
-                  {
-                    title: "Framework / Library",
-                    lines: [
-                      "Back-end",
-                      "- Spring Boot / NestJS / FastAPI",
-                      "Front-end",
-                      "- React / Next.js / jQuery",
-                    ],
-                  },
-                  {
-                    title: "Tool",
-                    lines: [
-                      "VS Code / Cursor / IntelliJ / Postman / PuTTY",
-                      "FileZilla / Git / Apache JMeter / DBeaver / iTerm",
-                    ],
-                  },
-                  {
-                    title: "Web Publishing",
-                    lines: [
-                      "HTML5 / CSS3 / JSP (Java Server Pages)",
-                      "Thymeleaf (Java Template Engine)",
-                      "Smarty (PHP Template Engine)",
-                    ],
-                  },
-                  {
-                    title: "OS",
-                    lines: ["macOS / Linux (Ubuntu) / Windows"],
-                  },
-                  {
-                    title: "Database",
-                    lines: ["Oracle / MySQL / PostgreSQL / AWS RDS"],
-                  },
-                  {
-                    title: "Cloud / DevOps",
-                    lines: [
-                      "AWS / Cloudflare / Nginx / Apache Tomcat",
-                      "Hyper-V (VM) / Kubernetes / Docker / Jenkins",
-                    ],
-                  },
-                  {
-                    title: "ETC",
-                    lines: ["SEO / GEO / i18n / Harness Engineering"],
-                  },
-                ].map((group) => (
-                  <Box
-                    key={group.title}
-                    sx={{
-                      "@media print": {
-                        breakInside: "auto",
-                        pageBreakInside: "auto",
-                        mb: 2,
-                      },
-                    }}
-                  >
-                    <Typography
-                      variant="h6"
-                      component="h3"
-                      sx={{
-                        mb: 0.5,
-                        color: "text.primary",
-                        fontWeight: weight.medium,
-                      }}
-                    >
-                      {group.title}
-                    </Typography>
-                    <Box sx={{ pl: 2 }}>
-                      {group.lines.map((line) => {
-                        const isGroupLabel =
-                          line === "Back-end" || line === "Front-end";
-                        return (
-                          <Typography
-                            key={line}
-                            variant="body1"
-                            sx={{
-                              lineHeight: 1.7,
-                              ...(isGroupLabel && {
-                                color: "text.secondary",
-                                fontWeight: weight.medium,
-                              }),
-                            }}
-                          >
-                            {line}
-                          </Typography>
-                        );
-                      })}
-                    </Box>
-                  </Box>
-                ))}
-              </Stack>
-            </Paper>
-
-            <Projects />
           </Box>
         </Stack>
       </Container>
