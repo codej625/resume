@@ -1,3 +1,4 @@
+import { ArrowTopRightOnSquareIcon } from "@heroicons/react/24/outline";
 import { Box, Chip, Link, Paper, Stack, Typography } from "@mui/material";
 import {
   advisories,
@@ -56,6 +57,16 @@ const projectTitleSx = {
   whiteSpace: "pre-line",
 } as const;
 
+const externalLinkIconSx = {
+  width: "0.8em",
+  height: "0.8em",
+  display: "inline-block",
+  verticalAlign: "-0.1em",
+  ml: "0.28em",
+  color: "text.secondary",
+  flexShrink: 0,
+} as const;
+
 function titleWithLinks(title: string, links: ProjectLink[]) {
   const nodes: Array<string | ProjectLink> = [];
   let rest = title;
@@ -96,11 +107,11 @@ function ProjectBlock({
     <Box
       sx={{
         ...printAreaSx,
-        // 구분선은 없이 위·아래 여백만 유지
         ...(!isLast && {
           pb: 2.5,
           mb: 2.5,
-          borderBottom: 0,
+          borderBottom: "1px solid",
+          borderColor: "divider",
         }),
       }}
     >
@@ -119,9 +130,16 @@ function ProjectBlock({
               ...projectTitleSx,
               textDecoration: "none",
               "&:hover": { textDecoration: "underline" },
+              "&:hover .external-link-icon": { color: "primary.main" },
             }}
           >
             {project.title}
+            <Box
+              component={ArrowTopRightOnSquareIcon}
+              className="external-link-icon"
+              aria-hidden="true"
+              sx={externalLinkIconSx}
+            />
           </Link>
         ) : (
           <Typography variant="h6" sx={projectTitleSx}>
@@ -140,9 +158,18 @@ function ProjectBlock({
                         fontWeight: "inherit",
                         textDecoration: "none",
                         "&:hover": { textDecoration: "underline" },
+                        "&:hover .external-link-icon": {
+                          color: "primary.main",
+                        },
                       }}
                     >
                       {part.label}
+                      <Box
+                        component={ArrowTopRightOnSquareIcon}
+                        className="external-link-icon"
+                        aria-hidden="true"
+                        sx={{ ...externalLinkIconSx, ml: "0.18em" }}
+                      />
                     </Link>
                   )
                 )
@@ -404,7 +431,12 @@ export function Projects() {
     <Paper
       id="projects"
       elevation={2}
-      sx={{ p: 4, mt: { xs: 0 }, mb: 0, bgcolor: "background.paper" }}
+      sx={{
+        p: 4,
+        mt: { xs: 0 },
+        mb: { xs: 2, md: 4 },
+        bgcolor: "background.paper",
+      }}
     >
       <Typography variant="h5" component="h2" sx={sectionTitleSx}>
         프로젝트
