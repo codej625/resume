@@ -6,6 +6,15 @@ import Career, {
   ServiceLaunch,
 } from "@/pages/index/Career";
 import { fontWeight as weight } from "@/assets/css/font";
+import {
+  awards,
+  educations,
+  introductionParagraphs,
+  militaryService,
+  profile,
+  sectionTitles,
+  skillGroups,
+} from "@/assets/js/data";
 
 export default function Main() {
   return (
@@ -67,7 +76,7 @@ export default function Main() {
               <Box
                 component="img"
                 src={identificationPicture}
-                alt="identification picture"
+                alt={profile.photoAlt}
                 sx={{
                   width: "100%",
                   maxWidth: "200px",
@@ -101,31 +110,32 @@ export default function Main() {
                     variant="h4"
                     component="h1"
                     sx={{
-                      mb: 1,
+                      mb: 0,
                       fontWeight: weight.bold,
                       textAlign: "center",
-                      "@media print": {
-                        mb: 0.5,
-                        textAlign: "left",
-                      },
-                    }}
-                  >
-                    이 진 우
-                  </Typography>
-                  <Typography
-                    variant="body1"
-                    sx={{
-                      color: "text.secondary",
-                      textAlign: "center",
-                      mb: 3,
-                      fontWeight: weight.medium,
                       "@media print": {
                         mb: 0,
                         textAlign: "left",
                       },
                     }}
                   >
-                    Full Stack Builder
+                    {profile.name}
+                  </Typography>
+                  <Typography
+                    variant="body1"
+                    sx={{
+                      mb: 0,
+                      color: "text.secondary",
+                      textAlign: "center",
+                      fontWeight: weight.medium,
+                      letterSpacing: "0.08em",
+                      "@media print": {
+                        mb: 0,
+                        textAlign: "left",
+                      },
+                    }}
+                  >
+                    {profile.englishName}
                   </Typography>
                 </Box>
 
@@ -143,113 +153,48 @@ export default function Main() {
                     },
                   }}
                 >
-                  <Box>
-                    <Typography
-                      variant="body1"
-                      sx={{
-                        color: "text.secondary",
-                        display: "block",
-                        mb: 0.5,
-                        fontWeight: weight.medium,
-                      }}
+                  {profile.fields.map((field) => (
+                    <Box
+                      key={field.label}
+                      sx={
+                        field.wideOnPrint
+                          ? { "@media print": { gridColumn: "span 2" } }
+                          : undefined
+                      }
                     >
-                      연락처
-                    </Typography>
-                    <Link
-                      href="tel:01022695901"
-                      variant="body1"
-                      sx={{
-                        color: "text.primary",
-                        fontWeight: weight.regular,
-                        textDecoration: "none",
-                        "&:hover": { textDecoration: "underline" },
-                      }}
-                    >
-                      010-2269-5901
-                    </Link>
-                  </Box>
-                  <Box>
-                    <Typography
-                      variant="body1"
-                      sx={{
-                        color: "text.secondary",
-                        display: "block",
-                        mb: 0.5,
-                        fontWeight: weight.medium,
-                      }}
-                    >
-                      이메일
-                    </Typography>
-                    <Link
-                      href="mailto:dkwksla@naver.com"
-                      variant="body1"
-                      sx={{
-                        color: "text.primary",
-                        fontWeight: weight.regular,
-                        textDecoration: "none",
-                        "&:hover": { textDecoration: "underline" },
-                      }}
-                    >
-                      dkwksla@naver.com
-                    </Link>
-                  </Box>
-                  <Box>
-                    <Typography
-                      variant="body1"
-                      sx={{
-                        color: "text.secondary",
-                        display: "block",
-                        mb: 0.5,
-                        fontWeight: weight.medium,
-                      }}
-                    >
-                      주소
-                    </Typography>
-                    <Typography variant="body1">
-                      경기도 군포시 금정동
-                    </Typography>
-                  </Box>
-                  <Box>
-                    <Typography
-                      variant="body1"
-                      sx={{
-                        color: "text.secondary",
-                        display: "block",
-                        mb: 0.5,
-                        fontWeight: weight.medium,
-                      }}
-                    >
-                      생년월일
-                    </Typography>
-                    <Typography variant="body1">1991.06.25</Typography>
-                  </Box>
-                  <Box sx={{ "@media print": { gridColumn: "span 2" } }}>
-                    <Typography
-                      variant="body1"
-                      sx={{
-                        color: "text.secondary",
-                        display: "block",
-                        mb: 0.5,
-                        fontWeight: weight.medium,
-                      }}
-                    >
-                      GitHub
-                    </Typography>
-                    <Link
-                      href="https://github.com/codej625"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      variant="body1"
-                      sx={{
-                        color: "text.primary",
-                        fontWeight: weight.regular,
-                        textDecoration: "none",
-                        "&:hover": { textDecoration: "underline" },
-                      }}
-                    >
-                      https://github.com/codej625
-                    </Link>
-                  </Box>
+                      <Typography
+                        variant="body1"
+                        sx={{
+                          color: "text.secondary",
+                          display: "block",
+                          mb: 0.5,
+                          fontWeight: weight.medium,
+                        }}
+                      >
+                        {field.label}
+                      </Typography>
+                      {field.href ? (
+                        <Link
+                          href={field.href}
+                          target={field.external ? "_blank" : undefined}
+                          rel={
+                            field.external ? "noopener noreferrer" : undefined
+                          }
+                          variant="body1"
+                          sx={{
+                            color: "text.primary",
+                            fontWeight: weight.regular,
+                            textDecoration: "none",
+                            "&:hover": { textDecoration: "underline" },
+                          }}
+                        >
+                          {field.value}
+                        </Link>
+                      ) : (
+                        <Typography variant="body1">{field.value}</Typography>
+                      )}
+                    </Box>
+                  ))}
                 </Stack>
               </Box>
             </Paper>
@@ -282,21 +227,17 @@ export default function Main() {
                   borderColor: "primary.main",
                 }}
               >
-                간략 소개
+                {sectionTitles.introduction}
               </Typography>
-              <Typography variant="body1" sx={{ lineHeight: 1.8 }}>
-                기획부터 퍼블리싱, 개발, 배포까지 전 과정을 아우르는 8년차
-                풀스택 빌더 이진우입니다.
-              </Typography>
-              <Typography variant="body1" sx={{ lineHeight: 1.8, mt: "1.8em" }}>
-                현재 쿤텍에 재직 중이며, MD 업무 플랫폼 RAD. 서비스를 런칭해
-                운영하고 있습니다.
-              </Typography>
-              <Typography variant="body1" sx={{ lineHeight: 1.8, mt: "1.8em" }}>
-                이커머스, SI/SM, CRM, ERP, 공급망 보안, 키오스크 등 다양한
-                도메인 경험을 바탕으로 복잡한 비즈니스 요구사항을 정확히
-                조율하고 문제를 해결합니다.
-              </Typography>
+              {introductionParagraphs.map((paragraph, index) => (
+                <Typography
+                  key={paragraph}
+                  variant="body1"
+                  sx={{ lineHeight: 1.8, mt: index === 0 ? 0 : "1.8em" }}
+                >
+                  {paragraph}
+                </Typography>
+              ))}
             </Paper>
 
             <Career />
@@ -324,7 +265,7 @@ export default function Main() {
                   borderColor: "primary.main",
                 }}
               >
-                보유 기술
+                {sectionTitles.skills}
               </Typography>
               <Stack
                 spacing={2.5}
@@ -335,57 +276,7 @@ export default function Main() {
                   },
                 }}
               >
-                {[
-                  {
-                    title: "Language",
-                    lines: [
-                      "Java / JavaScript / TypeScript",
-                      "Python / PHP (Legacy version 5.x)",
-                    ],
-                  },
-                  {
-                    title: "Framework / Library",
-                    lines: [
-                      "Back-end",
-                      "- Spring Boot / NestJS / FastAPI",
-                      "Front-end",
-                      "- React / Next.js / jQuery",
-                    ],
-                  },
-                  {
-                    title: "Tool",
-                    lines: [
-                      "Git / Postman / Apache JMeter / DBeaver",
-                      "Cursor / IntelliJ / VS Code",
-                    ],
-                  },
-                  {
-                    title: "Web Publishing",
-                    lines: [
-                      "HTML5 / CSS3 / JSP (Java Server Pages)",
-                      "Thymeleaf (Java Template Engine)",
-                    ],
-                  },
-                  {
-                    title: "OS",
-                    lines: ["macOS / Linux (Ubuntu) / Windows"],
-                  },
-                  {
-                    title: "Database",
-                    lines: ["Oracle / MySQL / PostgreSQL / AWS RDS"],
-                  },
-                  {
-                    title: "Cloud / DevOps",
-                    lines: [
-                      "AWS / Cloudflare / Nginx / Apache Tomcat",
-                      "Hyper-V (VM) / Kubernetes / Docker / Jenkins",
-                    ],
-                  },
-                  {
-                    title: "ETC",
-                    lines: ["SEO / GEO / i18n / Harness Engineering"],
-                  },
-                ].map((group) => (
+                {skillGroups.map((group) => (
                   <Box
                     key={group.title}
                     sx={{
@@ -408,25 +299,21 @@ export default function Main() {
                       {group.title}
                     </Typography>
                     <Box sx={{ pl: 2 }}>
-                      {group.lines.map((line) => {
-                        const isGroupLabel =
-                          line === "Back-end" || line === "Front-end";
-                        return (
-                          <Typography
-                            key={line}
-                            variant="body1"
-                            sx={{
-                              lineHeight: 1.7,
-                              ...(isGroupLabel && {
-                                color: "text.secondary",
-                                fontWeight: weight.medium,
-                              }),
-                            }}
-                          >
-                            {line}
-                          </Typography>
-                        );
-                      })}
+                      {group.lines.map((line) => (
+                        <Typography
+                          key={line.text}
+                          variant="body1"
+                          sx={{
+                            lineHeight: 1.7,
+                            ...(line.emphasis && {
+                              color: "text.secondary",
+                              fontWeight: weight.medium,
+                            }),
+                          }}
+                        >
+                          {line.text}
+                        </Typography>
+                      ))}
                     </Box>
                   </Box>
                 ))}
@@ -460,25 +347,30 @@ export default function Main() {
                   borderColor: "primary.main",
                 }}
               >
-                수상 경력
+                {sectionTitles.awards}
               </Typography>
               <Stack spacing={1.5}>
-                <Box>
-                  <Typography
-                    variant="h6"
-                    sx={{ mb: 0.5, fontWeight: weight.medium }}
-                  >
-                    애드테크 은상
-                  </Typography>
-                  <Typography
-                    variant="body1"
-                    sx={{ mb: 0.5, color: "text.secondary" }}
-                  >
-                    AI기술을 활용한 디지털마케팅플랫폼, KeyDig (2022)
-                    <br />
-                    (사)한국디지털광고협회
-                  </Typography>
-                </Box>
+                {awards.map((award) => (
+                  <Box key={award.title}>
+                    <Typography
+                      variant="h6"
+                      sx={{ mb: 0.5, fontWeight: weight.medium }}
+                    >
+                      {award.title}
+                    </Typography>
+                    <Typography
+                      variant="body1"
+                      sx={{ mb: 0.5, color: "text.secondary" }}
+                    >
+                      {award.details.map((detail, index) => (
+                        <span key={detail}>
+                          {index > 0 && <br />}
+                          {detail}
+                        </span>
+                      ))}
+                    </Typography>
+                  </Box>
+                ))}
               </Stack>
             </Paper>
 
@@ -509,35 +401,19 @@ export default function Main() {
                   borderColor: "primary.main",
                 }}
               >
-                학력
+                {sectionTitles.education}
               </Typography>
               <Stack spacing={3}>
-                <Box>
-                  <Typography variant="h6" sx={{ fontWeight: weight.medium }}>
-                    서울디지털대학교
-                  </Typography>
-                  <Typography variant="body1" sx={{ color: "text.secondary" }}>
-                    컴퓨터공학전공 / 학점 3.19 / 졸업
-                  </Typography>
-                  {/* 
-                    <Typography variant="body1" sx={{ fontWeight: weight.medium }}>
-                      2022.03 ~ 2024.02 졸업
-                    </Typography> 
-                  */}
-                </Box>
-                <Box>
-                  <Typography variant="h6" sx={{ fontWeight: weight.medium }}>
-                    소사고등학교
-                  </Typography>
-                  <Typography variant="body1" sx={{ color: "text.secondary" }}>
-                    인문 계열 / 졸업
-                  </Typography>
-                  {/* 
-                    <Typography variant="body1" sx={{ fontWeight: weight.medium }}>
-                      2007.03 ~ 2010.02 졸업
-                    </Typography> 
-                  */}
-                </Box>
+                {educations.map((item) => (
+                  <Box key={item.school}>
+                    <Typography variant="h6" sx={{ fontWeight: weight.medium }}>
+                      {item.school}
+                    </Typography>
+                    <Typography variant="body1" sx={{ color: "text.secondary" }}>
+                      {item.detail}
+                    </Typography>
+                  </Box>
+                ))}
               </Stack>
             </Paper>
 
@@ -567,81 +443,50 @@ export default function Main() {
                   borderColor: "primary.main",
                 }}
               >
-                병역 사항
+                {sectionTitles.military}
               </Typography>
               <Stack direction="row" flexWrap="wrap" sx={{ gap: 2 }}>
-                <Box
-                  sx={{
-                    flex: {
-                      xs: "1 1 100%",
-                      sm: "1 1 calc(50% - 8px)",
-                      md: "1 1 calc(25% - 12px)",
-                    },
-                    "@media print": { flex: "1 1 calc(25% - 12px)" },
-                  }}
-                >
-                  <Typography
-                    variant="body1"
-                    sx={{
-                      color: "text.secondary",
-                      display: "block",
-                      mb: 0.5,
-                      fontWeight: weight.medium,
-                    }}
-                  >
-                    병역구분
-                  </Typography>
-                  <Typography variant="body1">필</Typography>
-                </Box>
-                <Box
-                  sx={{
-                    flex: {
-                      xs: "1 1 100%",
-                      sm: "1 1 calc(50% - 8px)",
-                      md: "1 1 calc(25% - 12px)",
-                    },
-                    "@media print": { flex: "1 1 calc(25% - 12px)" },
-                  }}
-                >
-                  <Typography
-                    variant="body1"
-                    sx={{
-                      color: "text.secondary",
-                      display: "block",
-                      mb: 0.5,
-                      fontWeight: weight.medium,
-                    }}
-                  >
-                    최종계급
-                  </Typography>
-                  <Typography variant="body1">병장</Typography>
-                </Box>
-                <Box
-                  sx={{
-                    flex: {
-                      xs: "1 1 100%",
-                      sm: "1 1 calc(50% - 8px)",
-                      md: "1 1 auto",
-                    },
-                    minWidth: "max-content",
-                    "@media print": { flex: "1 1 auto" },
-                  }}
-                >
-                  <Typography
-                    variant="body1"
-                    sx={{
-                      color: "text.secondary",
-                      display: "block",
-                      mb: 0.5,
-                      fontWeight: weight.medium,
-                    }}
-                  >
-                    복무기간
-                  </Typography>
-                  <Typography variant="body1" sx={{ whiteSpace: "nowrap" }}>
-                    2012.12.06 ~ 2014.09.05
-                  </Typography>
-                </Box>
+                {militaryService.map((item, index) => {
+                  const isPeriod = index === militaryService.length - 1;
+                  return (
+                    <Box
+                      key={item.label}
+                      sx={{
+                        flex: {
+                          xs: "1 1 100%",
+                          sm: "1 1 calc(50% - 8px)",
+                          md: isPeriod
+                            ? "1 1 auto"
+                            : "1 1 calc(25% - 12px)",
+                        },
+                        minWidth: isPeriod ? "max-content" : undefined,
+                        "@media print": {
+                          flex: isPeriod
+                            ? "1 1 auto"
+                            : "1 1 calc(25% - 12px)",
+                        },
+                      }}
+                    >
+                      <Typography
+                        variant="body1"
+                        sx={{
+                          color: "text.secondary",
+                          display: "block",
+                          mb: 0.5,
+                          fontWeight: weight.medium,
+                        }}
+                      >
+                        {item.label}
+                      </Typography>
+                      <Typography
+                        variant="body1"
+                        sx={{ whiteSpace: isPeriod ? "nowrap" : undefined }}
+                      >
+                        {item.value}
+                      </Typography>
+                    </Box>
+                  );
+                })}
               </Stack>
             </Paper>
           </Box>

@@ -1,8 +1,9 @@
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { Box } from "@mui/material";
 import Header from "@/pages/index/Header";
 // import Footer from "@/pages/index/Footer";
 import Main from "@/pages/index/Main";
+import { pageTitle } from "@/assets/js/data";
 import "@/assets/css/common.css";
 
 function useHiddenCornerTrigger(onTrigger: () => void) {
@@ -48,6 +49,10 @@ const hiddenCornerButtonSx = {
 } as const;
 
 export default function Index() {
+  useEffect(() => {
+    document.title = pageTitle;
+  }, []);
+
   const handleHiddenCornerClick = useHiddenCornerTrigger(() => {
     window.addEventListener(
       "afterprint",

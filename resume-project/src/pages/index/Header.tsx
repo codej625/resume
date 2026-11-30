@@ -1,5 +1,6 @@
 import { AppBar, Toolbar, Typography, Container } from "@mui/material";
 import "@/assets/css/common.css";
+import { headerTitle } from "@/assets/js/data";
 
 export default function Header() {
   return (
@@ -8,7 +9,7 @@ export default function Header() {
         <Container maxWidth="lg">
           <Toolbar disableGutters>
             <Typography variant="h6" component="div" sx={{ flexGrow: 1, color: "white" }}>
-              Resume
+              {headerTitle}
             </Typography>
             {/* 
               <Button color="inherit" href="#personalInformation">인적사항</Button>
