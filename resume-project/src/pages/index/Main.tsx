@@ -9,7 +9,7 @@ import { fontWeight as weight } from "@/assets/css/font";
 import {
   awards,
   educations,
-  introductionParagraphs,
+  // introductionParagraphs,
   // militaryService,
   profile,
   sectionTitles,
@@ -202,7 +202,7 @@ export default function Main() {
 
           {/* 오른쪽 컬럼 - 본문 내용 */}
           <Box sx={{ flex: 1, minWidth: 0 }}>
-            {/* 간략 소개 */}
+            {/* 간략 소개
             <Paper
               elevation={2}
               sx={{
@@ -239,6 +239,7 @@ export default function Main() {
                 </Typography>
               ))}
             </Paper>
+            */}
 
             <Career />
 
