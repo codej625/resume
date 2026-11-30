@@ -10,7 +10,7 @@ import {
   awards,
   educations,
   introductionParagraphs,
-  militaryService,
+  // militaryService,
   profile,
   sectionTitles,
   skillGroups,
@@ -417,7 +417,7 @@ export default function Main() {
               </Stack>
             </Paper>
 
-            {/* 병역 사항 */}
+            {/* 병역 사항
             <Paper
               id="military"
               elevation={2}
@@ -489,6 +489,7 @@ export default function Main() {
                 })}
               </Stack>
             </Paper>
+            */}
           </Box>
         </Stack>
       </Container>
