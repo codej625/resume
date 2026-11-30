@@ -26,8 +26,10 @@ export interface Career {
   domain: string;
   department: string;
   position: string;
+  employmentType: string;
   period: string;
   duties: string[];
+  resignationReason?: string;
 }
 
 export interface Advisory {
@@ -44,6 +46,170 @@ export interface ServiceLaunchItem {
   summary: string;
   duties: string[];
 }
+
+export interface ProfileField {
+  label: string;
+  value: string;
+  href?: string;
+  external?: boolean;
+  wideOnPrint?: boolean;
+}
+
+export interface SkillLine {
+  text: string;
+  emphasis?: boolean;
+}
+
+export interface SkillGroup {
+  title: string;
+  lines: SkillLine[];
+}
+
+export interface Award {
+  title: string;
+  details: string[];
+}
+
+export interface EducationItem {
+  school: string;
+  detail: string;
+  period?: string;
+}
+
+export interface LabeledValue {
+  label: string;
+  value: string;
+}
+
+export const headerTitle = "Resume";
+
+export const footerCopyright = "All rights reserved.";
+
+export const pageTitle = "개발자 이진우";
+
+export const sectionTitles = {
+  introduction: "간략 소개",
+  career: "경력 사항",
+  totalTenure: "총 재직기간",
+  resignationReason: "이직 사유",
+  serviceLaunch: "서비스 런칭",
+  skills: "보유 기술",
+  projects: "프로젝트",
+  awards: "수상 경력",
+  advisory: "자문 / 컨설팅",
+  education: "학력",
+  military: "병역 사항",
+} as const;
+
+export const profile = {
+  name: "이 진 우",
+  englishName: "LEE JINWOO",
+  photoAlt: "identification picture",
+  fields: [
+    { label: "연락처", value: "010-2269-5901", href: "tel:01022695901" },
+    {
+      label: "이메일",
+      value: "dkwksla@naver.com",
+      href: "mailto:dkwksla@naver.com",
+    },
+    { label: "주소", value: "경기도 군포시 금정동" },
+    { label: "생년월일", value: "1991.06.25" },
+    {
+      label: "GitHub",
+      value: "https://github.com/codej625",
+      href: "https://github.com/codej625",
+      external: true,
+      wideOnPrint: true,
+    },
+  ] satisfies ProfileField[],
+};
+
+export const introductionParagraphs = [
+  "기획부터 퍼블리싱, 개발, 배포까지 전 과정을 아우르는 8년차 풀스택 빌더 이진우입니다.",
+  "현재 쿤텍에 재직 중이며, MD 업무 플랫폼 RAD. 서비스를 런칭해 운영하고 있습니다.",
+  "이커머스, SI/SM, CRM, ERP, 공급망 보안, 키오스크 등 다양한 도메인 경험을 바탕으로 복잡한 비즈니스 요구사항을 정확히 조율하고 문제를 해결합니다.",
+];
+
+export const skillGroups: SkillGroup[] = [
+  {
+    title: "Language",
+    lines: [
+      { text: "Java / JavaScript / TypeScript" },
+      { text: "Python / PHP (Legacy version 5.x)" },
+    ],
+  },
+  {
+    title: "Framework / Library",
+    lines: [
+      { text: "Back-end", emphasis: true },
+      { text: "- Spring Boot / NestJS / FastAPI" },
+      { text: "Front-end", emphasis: true },
+      { text: "- React / Next.js / jQuery" },
+    ],
+  },
+  {
+    title: "Tool",
+    lines: [
+      { text: "Git / Postman / Apache JMeter / DBeaver" },
+      { text: "Cursor / IntelliJ / VS Code" },
+    ],
+  },
+  {
+    title: "Web Publishing",
+    lines: [
+      { text: "HTML5 / CSS3 / JSP (Java Server Pages)" },
+      { text: "Thymeleaf (Java Template Engine)" },
+    ],
+  },
+  {
+    title: "OS",
+    lines: [{ text: "macOS / Linux (Ubuntu) / Windows" }],
+  },
+  {
+    title: "Database",
+    lines: [{ text: "Oracle / MySQL / PostgreSQL / AWS RDS" }],
+  },
+  {
+    title: "Cloud / DevOps",
+    lines: [
+      { text: "AWS / Cloudflare / Nginx / Apache Tomcat" },
+      { text: "Hyper-V (VM) / Kubernetes / Docker / Jenkins" },
+    ],
+  },
+  {
+    title: "ETC",
+    lines: [{ text: "SEO / GEO / i18n / Harness Engineering" }],
+  },
+];
+
+export const awards: Award[] = [
+  {
+    title: "애드테크 은상",
+    details: [
+      "AI기술을 활용한 디지털마케팅플랫폼, KeyDig (2022)",
+      "(사)한국디지털광고협회",
+    ],
+  },
+];
+
+export const educations: EducationItem[] = [
+  {
+    school: "서울디지털대학교",
+    detail: "컴퓨터공학전공 / 학점 3.19 / 졸업",
+    period: "2022.03 ~ 2024.02 졸업",
+  },
+  {
+    school: "소사고등학교",
+    detail: "인문 계열 / 졸업",
+    period: "2007.03 ~ 2010.02 졸업",
+  },
+];
+
+export const militaryService: LabeledValue[] = [
+  { label: "병역구분", value: "필" },
+  { label: "최종계급", value: "병장" },
+  { label: "복무기간", value: "2012.12.06 ~ 2014.09.05" },
+];
 
 export const advisories: Advisory[] = [
   {
@@ -66,6 +232,7 @@ export const careers: Career[] = [
     domain: "공급망 보안",
     department: "SCS 엔진 연구개발팀",
     position: "선임 연구원",
+    employmentType: "정규직",
     period: "2025.01 ~ 재직 중",
     duties: [
       "사이버작전사령부 탐색시제 프로젝트 Tech Lead",
@@ -80,6 +247,7 @@ export const careers: Career[] = [
     domain: "키오스크",
     department: "R&D 웹 개발팀",
     position: "대리",
+    employmentType: "정규직",
     period: "2024.05 ~ 2024.10",
     duties: [
       "Tech Lead",
@@ -88,6 +256,7 @@ export const careers: Career[] = [
       "자사 ERP 고도화",
       "클라이언트 기술지원",
     ],
+    resignationReason: "녹내장 수술로 인한 건강상 사유",
   },
   {
     company: "엠플랜잇",
@@ -95,6 +264,7 @@ export const careers: Career[] = [
     domain: "웹 에이전시",
     department: "기업부설연구소",
     position: "선임 연구원",
+    employmentType: "정규직",
     period: "2022.01 ~ 2024.04",
     duties: [
       "클라이언트 솔루션 및 웹사이트 SI / SM",
@@ -103,6 +273,7 @@ export const careers: Career[] = [
       "보안 감사 대응",
       "클라우드 / 서버 관리",
     ],
+    resignationReason: "근무 조건을 개선하기 위해",
   },
   {
     company: "컴퓨존",
@@ -110,6 +281,7 @@ export const careers: Career[] = [
     domain: "이커머스",
     department: "전산팀",
     position: "사원",
+    employmentType: "정규직",
     period: "2017.09 ~ 2021.01",
     duties: [
       "자사 이커머스 유지보수",
@@ -118,6 +290,7 @@ export const careers: Career[] = [
       "배포 점검 / 변경 영향도 분석",
       "장애 대응 및 시스템 상태 모니터링",
     ],
+    resignationReason: "다양한 도메인을 맡아보고 싶었습니다.",
   },
 ];
 
