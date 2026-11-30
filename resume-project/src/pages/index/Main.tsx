@@ -22,7 +22,9 @@ export default function Main() {
       <Container
         maxWidth="lg"
         sx={{
-          p: { xs: 2, md: 4 },
+          pt: { xs: 2, md: 4 },
+          px: { xs: 2, md: 4 },
+          pb: 0,
           "@media print": {
             maxWidth: "100%",
             p: 0,
