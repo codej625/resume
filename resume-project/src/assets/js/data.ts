@@ -81,7 +81,7 @@ export interface LabeledValue {
   value: string;
 }
 
-export const headerTitle = "Resume";
+export const headerTitle = "경력기술서";
 
 export const footerCopyright = "All rights reserved.";
 
