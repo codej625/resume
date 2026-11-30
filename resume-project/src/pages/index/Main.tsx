@@ -325,7 +325,7 @@ export default function Main() {
 
             <Projects />
 
-            {/* 수상 경력 */}
+            {/* 수상 경력 / 자격 */}
             <Paper
               elevation={2}
               sx={{

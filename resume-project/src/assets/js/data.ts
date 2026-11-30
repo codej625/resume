@@ -95,7 +95,7 @@ export const sectionTitles = {
   serviceLaunch: "서비스 런칭",
   skills: "보유 기술",
   projects: "프로젝트",
-  awards: "수상 경력",
+  awards: "수상 경력 / 자격",
   advisory: "자문 / 컨설팅",
   education: "학력",
   military: "병역 사항",
@@ -184,11 +184,15 @@ export const skillGroups: SkillGroup[] = [
 
 export const awards: Award[] = [
   {
-    title: "애드테크 은상",
+    title: "애드테크 은상 (2022.12)",
     details: [
-      "AI기술을 활용한 디지털마케팅플랫폼, KeyDig (2022)",
+      "AI기술을 활용한 디지털마케팅플랫폼, KeyDig",
       "(사)한국디지털광고협회",
     ],
+  },
+  {
+    title: "워드프로세서 (2014.05)",
+    details: ["대한상공회의소"],
   },
 ];
 
