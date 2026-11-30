@@ -4,6 +4,7 @@ import {
   advisories,
   careers,
   projects,
+  sectionTitles,
   serviceLaunches,
   totalTenure,
   type Project,
@@ -249,7 +250,7 @@ export function Advisory() {
       }}
     >
       <Typography variant="h5" component="h2" sx={sectionTitleSx}>
-        자문 / 컨설팅
+        {sectionTitles.advisory}
       </Typography>
       <Stack spacing={1.5} sx={printBlockSx}>
         {advisories.map((item) => (
@@ -286,13 +287,13 @@ export default function Career() {
       }}
     >
       <Typography variant="h5" component="h2" sx={sectionTitleSx}>
-        경력 사항
+        {sectionTitles.career}
       </Typography>
       <Typography
         variant="body1"
         sx={{ color: "text.secondary", mb: 3, fontWeight: weight.regular }}
       >
-        총 재직기간 {totalTenure}
+        {sectionTitles.totalTenure} {totalTenure}
       </Typography>
       <Stack spacing={0} sx={printBlockSx}>
         {careers.map((career, index) => (
@@ -326,10 +327,11 @@ export default function Career() {
                 color: "text.secondary",
                 display: "block",
                 mt: 0.5,
-                fontWeight: weight.regular,
+                fontWeight: weight.medium,
               }}
             >
-              {career.domain} · {career.department} {career.position}
+              {career.domain} · {career.department} {career.position} ·{" "}
+              {career.employmentType}
             </Typography>
             <Box sx={{ mt: 1.5, ...printBlockSx }}>
               {career.duties.map((duty) => (
@@ -347,6 +349,31 @@ export default function Career() {
                 </Typography>
               ))}
             </Box>
+            {career.resignationReason && (
+              <Box sx={{ mt: 1.5 }}>
+                <Typography
+                  variant="body1"
+                  sx={{
+                    mb: 0,
+                    color: "text.secondary",
+                    fontWeight: weight.regular,
+                  }}
+                >
+                  {sectionTitles.resignationReason}
+                </Typography>
+                <Typography
+                  variant="body1"
+                  sx={{
+                    lineHeight: 1.7,
+                    fontWeight: weight.regular,
+                    wordBreak: "keep-all",
+                    overflowWrap: "anywhere",
+                  }}
+                >
+                  {career.resignationReason}
+                </Typography>
+              </Box>
+            )}
           </Box>
         ))}
       </Stack>
@@ -367,7 +394,7 @@ export function ServiceLaunch() {
       }}
     >
       <Typography variant="h5" component="h2" sx={sectionTitleSx}>
-        서비스 런칭
+        {sectionTitles.serviceLaunch}
       </Typography>
       <Stack spacing={3} sx={printBlockSx}>
         {serviceLaunches.map((item) => (
@@ -439,7 +466,7 @@ export function Projects() {
       }}
     >
       <Typography variant="h5" component="h2" sx={sectionTitleSx}>
-        프로젝트
+        {sectionTitles.projects}
       </Typography>
       <Stack spacing={0} sx={printBlockSx}>
         {projects.map((project, index) => (
