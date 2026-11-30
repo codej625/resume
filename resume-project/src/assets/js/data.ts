@@ -369,7 +369,7 @@ export const projects: Project[] = [
     ],
   },
   {
-    title: "프로원 광고 사이트 및 CRM 개발",
+    title: "프로원 중개 플랫폼 개발",
     company: "RAD.",
     links: [{ label: "프로원", url: "https://proone-home-doctor.com" }],
     tasks: [
