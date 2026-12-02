@@ -425,7 +425,7 @@ export function ServiceLaunch() {
                 color: "text.secondary",
                 display: "block",
                 mt: 0.5,
-                fontWeight: weight.regular,
+                fontWeight: weight.medium,
               }}
             >
               {item.domain} · {item.role}
