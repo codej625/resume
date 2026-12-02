@@ -45,6 +45,10 @@ const hiddenCornerButtonSx = {
   opacity: 0,
   cursor: "default",
   zIndex: 9999,
+  display: "none",
+  "@media (min-width: 1280px)": {
+    display: "block",
+  },
   "@media print": {
     display: "none",
   },
