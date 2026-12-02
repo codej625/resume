@@ -13,7 +13,7 @@ export default function Index() {
 
   return (
     <>
-      <HiddenCornerTriggers switchTo="/resume" />
+      <HiddenCornerTriggers />
       <Header />
       <Main />
       {/* <Footer /> */}
