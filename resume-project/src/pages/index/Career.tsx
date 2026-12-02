@@ -117,7 +117,7 @@ function ProjectBlock({
       }}
     >
       <Box sx={{ mb: 1.5 }}>
-        <Box sx={{ mt: "4px", mb: 2 }}>
+        <Box sx={{ mt: "2px", mb: 2 }}>
           <Chip label={project.company} sx={companyChipSx} />
         </Box>
         {project.links?.length === 1 ? (
