@@ -345,22 +345,29 @@ export default function ResumeMain() {
               <Typography variant="h5" component="h2" sx={sectionTitleSx}>
                 {sectionTitles.awards}
               </Typography>
-              <Stack spacing={1.5}>
-                {awards.map((award) => (
-                  <Box key={award.title}>
+              <Stack spacing={0}>
+                {awards.map((award, index) => (
+                  <Box
+                    key={award.title}
+                    sx={{
+                      ...(index < awards.length - 1 && {
+                        pb: 2.5,
+                        mb: 2.5,
+                        borderBottom: "1px solid",
+                        borderColor: "divider",
+                      }),
+                    }}
+                  >
                     <Typography
                       variant="h6"
                       sx={{ mb: 0.5, fontWeight: weight.medium }}
                     >
                       {award.title}
                     </Typography>
-                    <Typography
-                      variant="body1"
-                      sx={{ mb: 0.5, color: "text.secondary" }}
-                    >
-                      {award.details.map((detail, index) => (
+                    <Typography variant="body1" sx={{ color: "text.secondary" }}>
+                      {award.details.map((detail, detailIndex) => (
                         <span key={detail}>
-                          {index > 0 && <br />}
+                          {detailIndex > 0 && <br />}
                           {detail}
                         </span>
                       ))}
@@ -387,9 +394,19 @@ export default function ResumeMain() {
               <Typography variant="h5" component="h2" sx={sectionTitleSx}>
                 {sectionTitles.education}
               </Typography>
-              <Stack spacing={3}>
-                {educations.map((item) => (
-                  <Box key={item.school}>
+              <Stack spacing={0}>
+                {educations.map((item, index) => (
+                  <Box
+                    key={item.school}
+                    sx={{
+                      ...(index < educations.length - 1 && {
+                        pb: 2.5,
+                        mb: 2.5,
+                        borderBottom: "1px solid",
+                        borderColor: "divider",
+                      }),
+                    }}
+                  >
                     <Typography variant="h6" sx={{ fontWeight: weight.medium }}>
                       {item.school}
                     </Typography>
