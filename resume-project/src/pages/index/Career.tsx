@@ -252,19 +252,27 @@ export function Advisory() {
       <Typography variant="h5" component="h2" sx={sectionTitleSx}>
         {sectionTitles.advisory}
       </Typography>
-      <Stack spacing={1.5} sx={printBlockSx}>
-        {advisories.map((item) => (
-          <Box key={item.organization}>
+      <Stack spacing={0} sx={printBlockSx}>
+        {advisories.map((item, index) => (
+          <Box
+            key={item.organization}
+            sx={{
+              ...printAreaSx,
+              ...(index < advisories.length - 1 && {
+                pb: 2.5,
+                mb: 2.5,
+                borderBottom: "1px solid",
+                borderColor: "divider",
+              }),
+            }}
+          >
             <Typography
               variant="h6"
               sx={{ mb: 0.5, fontWeight: weight.medium }}
             >
               {item.organization}
             </Typography>
-            <Typography
-              variant="body1"
-              sx={{ mb: 0.5, color: "text.secondary" }}
-            >
+            <Typography variant="body1" sx={{ color: "text.secondary" }}>
               {item.description} ({formatPeriod(item.period)})
             </Typography>
           </Box>
