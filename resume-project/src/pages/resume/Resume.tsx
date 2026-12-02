@@ -13,7 +13,7 @@ export default function Resume() {
   return (
     <>
       <HiddenCornerTriggers switchTo="/career" />
-      <Header title={resumeHeaderTitle} />
+      <Header />
       <ResumeMain />
     </>
   );
