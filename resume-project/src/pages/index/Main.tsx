@@ -7,8 +7,8 @@ import Career, {
 } from "@/pages/index/Career";
 import { fontWeight as weight } from "@/assets/css/font";
 import {
-  awards,
-  educations,
+  // awards,
+  // educations,
   // introductionParagraphs,
   // militaryService,
   profile,
@@ -325,7 +325,7 @@ export default function Main() {
 
             <Projects />
 
-            {/* 수상 경력 / 자격 */}
+            {/* 수상 경력 / 자격
             <Paper
               elevation={2}
               sx={{
@@ -376,10 +376,11 @@ export default function Main() {
                 ))}
               </Stack>
             </Paper>
+            */}
 
             <Advisory />
 
-            {/* 학력 */}
+            {/* 학력
             <Paper
               elevation={2}
               sx={{
@@ -419,6 +420,7 @@ export default function Main() {
                 ))}
               </Stack>
             </Paper>
+            */}
 
             {/* 병역 사항
             <Paper
