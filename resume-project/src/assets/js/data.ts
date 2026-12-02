@@ -28,6 +28,7 @@ export interface Career {
   position: string;
   employmentType: string;
   period: string;
+  summary: string;
   duties: string[];
   resignationReason?: string;
 }
@@ -265,6 +266,8 @@ export const careers: Career[] = [
     position: "선임 연구원",
     employmentType: "정규직",
     period: "2025.01 ~ 재직 중",
+    summary:
+      "소프트웨어 구성 요소와 취약점을 SBOM 기반으로 분석하고 관리하는 공급망 보안 솔루션 AEZIZ와 SCS 엔진을 연구개발, 사이버작전사령부 탐색시제 프로젝트에서 기술 총괄과 보안 취약점 대응을 담당.",
     duties: [
       "사이버작전사령부 탐색시제 프로젝트 Tech Lead",
       "사이버작전사령부 탐색시제 프로젝트 보안 취약점 대응",
@@ -280,6 +283,8 @@ export const careers: Career[] = [
     position: "대리",
     employmentType: "정규직",
     period: "2024.05 ~ 2024.10",
+    summary:
+      "키오스크 소프트웨어를 개발, 사내 ERP를 고도화, 개발부터 사용자 매뉴얼 작성, 클라이언트 기술지원까지 제품 전 과정을 담당.",
     duties: [
       "Tech Lead",
       "Kiosk 개발",
@@ -297,6 +302,8 @@ export const careers: Career[] = [
     position: "선임 연구원",
     employmentType: "정규직",
     period: "2022.01 ~ 2024.04",
+    summary:
+      "다양한 클라이언트의 솔루션과 웹사이트를 구축 및 유지보수, 프로젝트 PM으로 개발과 운영 전반을 이끌며 웹 접근성 개선, 보안 감사 대응, 서버 관리 수행.",
     duties: [
       "클라이언트 솔루션 및 웹사이트 SI / SM",
       "프로젝트 PM",
@@ -314,6 +321,8 @@ export const careers: Career[] = [
     position: "사원",
     employmentType: "정규직",
     period: "2017.09 ~ 2021.01",
+    summary:
+      "자사 쇼핑몰과 ERP, 협력업체 물류 시스템을 연동해 운영, 재고 데이터 관리와 쿼리 최적화, 배포 점검, 장애 대응으로 안정적인 서비스 운영을 지원.",
     duties: [
       "자사 이커머스 유지보수",
       "협력업체 기간계 시스템 (외부 WMS) 연동 및 미들웨어 개발",

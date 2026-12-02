@@ -341,6 +341,20 @@ export default function Career() {
               {career.domain} · {career.department} {career.position} ·{" "}
               {career.employmentType}
             </Typography>
+            <Typography
+              variant="body1"
+              sx={{
+                display: "block",
+                mt: 0.5,
+                color: "text.secondary",
+                lineHeight: 1.7,
+                fontWeight: weight.regular,
+                wordBreak: "keep-all",
+                overflowWrap: "anywhere",
+              }}
+            >
+              {career.summary}
+            </Typography>
             <Box sx={{ mt: 1.5, ...printBlockSx }}>
               {career.duties.map((duty) => (
                 <Typography
