@@ -116,7 +116,7 @@ function ProjectBlock({
         }),
       }}
     >
-      <Box sx={{ mb: 1.5 }}>
+      <Box sx={{ mb: 2 }}>
         <Box sx={{ mt: "4px", mb: 2 }}>
           <Chip label={project.company} sx={companyChipSx} />
         </Box>
@@ -175,6 +175,22 @@ function ProjectBlock({
                   )
                 )
               : project.title}
+          </Typography>
+        )}
+        {project.summary && (
+          <Typography
+            variant="body1"
+            sx={{
+              display: "block",
+              mt: 1,
+              color: "text.secondary",
+              lineHeight: 1.7,
+              fontWeight: weight.regular,
+              wordBreak: "keep-all",
+              overflowWrap: "anywhere",
+            }}
+          >
+            {project.summary}
           </Typography>
         )}
       </Box>

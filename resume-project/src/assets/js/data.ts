@@ -16,6 +16,7 @@ export interface ProjectLink {
 export interface Project {
   title: string;
   company: string;
+  summary: string;
   tasks: ProjectTask[];
   links?: ProjectLink[];
 }
@@ -380,6 +381,8 @@ export const projects: Project[] = [
   {
     title: "MD 업무 자동화 플랫폼 및 브랜드 사이트 개발",
     company: "RAD.",
+    summary:
+      "분산된 MD 실무(재고·원가 관리, 채널별 마진 계산, 대량등록, 전자결재)를 하나의 플랫폼으로 통합하고, 초기 인프라 비용 부담을 최소화하면서 향후 클라우드 확장까지 대비한 구조로 브랜드 사이트와 함께 런칭.",
     links: [{ label: "RAD.", url: "https://www.raddot.co.kr" }],
     tasks: [
       {
@@ -407,6 +410,8 @@ export const projects: Project[] = [
   {
     title: "프로원 중개 플랫폼 개발",
     company: "RAD.",
+    summary:
+      "상담 유입부터 대리점 배정·견적·수수료 정산까지 이어지는 중개 플랫폼을 구축하며, 비로그인 대리점·고객의 안전한 참여와 스팸 유입 차단, 수수료 정책 변경에도 흔들리지 않는 정산 정합성을 확보.",
     links: [{ label: "프로원", url: "https://proone-home-doctor.com" }],
     tasks: [
       {
@@ -435,6 +440,8 @@ export const projects: Project[] = [
   {
     title: "공급망 보안 관리 솔루션 AEZIZ 3.0",
     company: "쿤텍",
+    summary:
+      "단순 문자열 비교 방식의 SBOM 엔진에서 발생하는 CVE 탐지 오탐률을 낮추고, 대용량 컴포넌트와 복합 보안 취약점 데이터를 빠르게 탐색할 수 있는 관리 화면을 구축.",
     tasks: [
       {
         title: "자체개발 SBOM 엔진 개선",
@@ -454,13 +461,15 @@ export const projects: Project[] = [
   {
     title: "사이버작전사령부 탐색시제",
     company: "쿤텍",
+    summary:
+      "인터넷이 차단된 국방 폐쇄망 환경에서 사령부 보안 심사 기준과 기관 데이터 표준을 충족하고, 통합 UI·SSO 연동 기반 프론트엔드 개발과 온프레미스 배포를 리딩.",
     tasks: [
       {
         title: "프론트엔드 Tech Lead 및 폐쇄망 서버 구축",
         bullets: [
           "클라이언트사(넥스원) PM과 요구사항 협의, 기술 스택 선정 및 프로젝트 리딩",
           "인터넷이 차단된 국방 폐쇄망 VM 환경에서 root 권한 실행 취약점을 차단하기 위해 Podman 기반 rootless 컨테이너 온프레미스 배포 환경 구축",
-          "통합 UI 시스템과 연동되는 iframe 기반 화면의 레이아웃 및 렌더링 최적화",
+          "통합 UI 시스템과의 SSO 인증 연동 및 iframe 기반 화면의 레이아웃·렌더링 최적화",
         ],
       },
       {
@@ -475,6 +484,8 @@ export const projects: Project[] = [
   {
     title: "자사 ERP 고도화 작업",
     company: "앤로보틱스",
+    summary:
+      "노후화된 .NET 레거시 ERP의 복잡한 테이블 구조와 최대 1분까지 지연되는 조회 성능으로 발생한 업무 병목을 해소하기 위해 Java 기반으로 단계적 전환하며 DB 구조와 성능을 개선.",
     tasks: [
       {
         title: "레거시 분석 및 마이그레이션 (.NET -> Java)",
@@ -507,6 +518,8 @@ export const projects: Project[] = [
   {
     title: "질병관리청 국립의과학지식센터 좌석 예약 KIOSK 개발 및 유지보수",
     company: "앤로보틱스",
+    summary:
+      "제한된 납기 안에 유입되는 기관의 추가 요구사항을 조율하면서, 내부 회원 인증과 RFID 리더기 태깅을 실시간 연동하고 동시 예약 충돌 없이 동작하는 키오스크 시스템을 구축.",
     tasks: [
       {
         title: "프로젝트 기획 (PM) 및 클라이언트 커뮤니케이션",
@@ -539,6 +552,8 @@ export const projects: Project[] = [
   {
     title: "천재교육 모바일 광고 솔루션 / CRM 개발 및 유지보수",
     company: "엠플랜잇",
+    summary:
+      "고정 단독 호스팅 서버로 감당하기 어려운 네이버 스페셜 DA 단기 집중 트래픽에 대비해 AWS Scale-out 인프라로 전환하고, 선착순 쿠폰 동시성 이슈 대응과 광고 매체별 유입·전환 성과 측정 체계를 구축.",
     links: [{ label: "천재", url: "https://ad-milkt.com" }],
     tasks: [
       {
@@ -579,6 +594,8 @@ export const projects: Project[] = [
   {
     title: "키움에셋플래너 DB Gathering 사이트 / CRM 개발 및 유지보수",
     company: "엠플랜잇",
+    summary:
+      "랜딩 페이지로 유입된 고객 상담 데이터를 금융권 보안 기준에 맞춰 기간계 CRM으로 실시간 연계하고, 매체별 전환 성과 측정과 검색 노출 개선을 수행.",
     links: [{ label: "키움", url: "https://www.kiwoomapmall.com" }],
     tasks: [
       {
@@ -607,6 +624,8 @@ export const projects: Project[] = [
   {
     title: "Offerwall API Server 개발",
     company: "엠플랜잇",
+    summary:
+      "광고주와 외부 매체사(NBT) 간 서로 다른 API 규격을 중계하며, 비인가 콜백 요청 차단과 콜백 재호출 시 발생하는 리워드 중복 적립 방지 구조를 구축.",
     tasks: [
       {
         title: "광고주, 매체사(NBT), 자사 연동 오퍼월(Offerwall) 서버 개발",
@@ -628,6 +647,8 @@ export const projects: Project[] = [
     title:
       "주요 보험사 공식 다이렉트몰 웹 서비스 운영 및 보안 SM 업무\n(흥국생명 / 한화손보 / 롯데손보)",
     company: "엠플랜잇",
+    summary:
+      "금융권 보안 기준이 적용되는 주요 보험사 다이렉트몰 3곳을 안정적으로 운영하며, 정기 보안 감사·악성 트래픽 대응과 검색 노출 및 신청 전환율 개선을 수행.",
     links: [
       { label: "흥국생명", url: "https://www.heungkukdirect.com" },
       { label: "한화손보", url: "https://www.hwgi.kr" },
@@ -660,6 +681,8 @@ export const projects: Project[] = [
   {
     title: "자사 홈페이지 리뉴얼 / 어드민 개발",
     company: "엠플랜잇",
+    summary:
+      "수기 엑셀로 취합하던 매출·실적 보고와 메신저·구두로 흩어져 누락되던 사내 업무 요청을 어드민 시스템으로 일원화하고, 기업 브랜드 리뉴얼에 맞춰 자사 홈페이지를 개편.",
     links: [{ label: "엠플랜잇", url: "https://www.mplanit.co.kr" }],
     tasks: [
       {
@@ -680,6 +703,8 @@ export const projects: Project[] = [
   {
     title: "키딕 (KeyDig) 키워드 분석 솔루션 개발 (애드테크 은상 수상)",
     company: "엠플랜잇",
+    summary:
+      "서로 다른 외부 제휴사 데이터와 네이버 검색 결과를 안정적으로 수집·통합하는 파이프라인을 구축하고, 배치성 작업의 상시 서버 비용 부담을 줄이기 위해 서버리스 구조를 적용.",
     links: [{ label: "키딕", url: "https://keydig.io/" }],
     tasks: [
       {
@@ -706,6 +731,8 @@ export const projects: Project[] = [
   {
     title: "용인공원 아너스톤 유지보수",
     company: "엠플랜잇",
+    summary:
+      "운영 중인 Windows(IIS) 기반 웹 서비스 관리와 외부 CRM 실시간 연동을 지원하고, 모바일·인앱 브라우저 크로스 브라우징 대응 및 UI 퍼블리싱 유지보수를 수행.",
     links: [{ label: "용인공원", url: "https://www.yongin-park.com" }],
     tasks: [
       {
@@ -726,6 +753,8 @@ export const projects: Project[] = [
   {
     title: "자사 이커머스 및 ERP/WMS 운영/유지보수",
     company: "컴퓨존",
+    summary:
+      "이커머스 쇼핑몰과 ERP·외부 협력사 WMS 간 데이터 정합성을 유지하면서, 이벤트 상품 조회 지연과 반복적인 기획전 제작 비효율을 개선하고 장애 없는 안정적 운영을 지원.",
     links: [{ label: "컴퓨존", url: "https://www.compuzone.co.kr" }],
     tasks: [
       {
