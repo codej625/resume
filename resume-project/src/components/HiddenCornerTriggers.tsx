@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { useNavigate } from "react-router-dom";
 import { Box } from "@mui/material";
 
 function useHiddenCornerTrigger(onTrigger: () => void) {
@@ -54,7 +55,13 @@ const hiddenCornerButtonSx = {
   },
 } as const;
 
-export default function HiddenCornerTriggers() {
+export default function HiddenCornerTriggers({
+  switchTo,
+}: {
+  switchTo: string;
+}) {
+  const navigate = useNavigate();
+
   const handleTopLeftClick = useHiddenCornerTrigger(() => {
     window.addEventListener(
       "afterprint",
@@ -68,6 +75,11 @@ export default function HiddenCornerTriggers() {
 
   const handleBottomLeftClick = useHiddenCornerTrigger(() => {
     window.open("https://web.archive.org/", "_blank", "noopener,noreferrer");
+  });
+
+  const handleTopRightClick = useHiddenCornerTrigger(() => {
+    navigate(switchTo);
+    window.scrollTo(0, 0);
   });
 
   return (
@@ -87,6 +99,14 @@ export default function HiddenCornerTriggers() {
         tabIndex={-1}
         onClick={handleBottomLeftClick}
         sx={{ ...hiddenCornerButtonSx, bottom: 0, left: 0 }}
+      />
+      <Box
+        component="button"
+        type="button"
+        aria-hidden="true"
+        tabIndex={-1}
+        onClick={handleTopRightClick}
+        sx={{ ...hiddenCornerButtonSx, top: 0, right: 0 }}
       />
     </>
   );
