@@ -814,7 +814,7 @@ export const projects: Project[] = [
         ],
       },
       {
-        title: "커머스 UI 및 퍼블리싱 유지보수",
+        title: "UI 및 퍼블리싱 유지보수",
         bullets: [
           "이벤트 페이지, 상품 상세, 주문서 등 핵심 커머스 화면의 PC/모바일 마크업 구현 및 UI 유지보수",
         ],
