@@ -69,7 +69,7 @@ footer {
   }
 
   main {
-    padding-top: 12mm;
+    padding: 12mm 2px 0;
   }
 
   main,
