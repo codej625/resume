@@ -615,23 +615,38 @@ export const projects: Project[] = [
     links: [{ label: "키움", url: "https://www.kiwoomapmall.com" }],
     tasks: [
       {
-        title: "클라이언트 CRM 연동 API 및 유입 분석 구축",
+        title: "클라이언트 CRM API 연동",
         bullets: [
-          "랜딩 페이지로 유입된 고객 개인정보를 암호화해 클라이언트사 기간계 CRM 서버로 실시간 전송하는 REST API 구축",
+          "클라이언트가 제공한 API 문서 규격에 맞춰 연동 구조를 설계하고, 랜딩 페이지로 유입된 고객 개인정보를 암호화해 유입 매체 파라미터와 함께 기간계 CRM 서버로 실시간 전송",
+        ],
+      },
+      {
+        title: "매체별 유입 및 전환 성과 분석 CRM 구축",
+        bullets: [
           "Google Tag Manager(GTM) 전환 트리거와 유입 채널 파라미터를 연동해 매체별 전환 성과 분석 CRM 구현",
         ],
       },
       {
-        title: "보안 감사 대응 및 데이터베이스 ERD 설계",
+        title: "보안 감사 대응",
         bullets: [
           "개인정보 암호화와 SQL Injection, XSS 등 주요 웹 취약점 차단 조치로 보안 감사 대응",
+        ],
+      },
+      {
+        title: "데이터베이스 ERD 설계",
+        bullets: [
           "유입 매체, 상담 신청, 외부 전송 결과 이력을 분리 설계해 데이터 정합성 확보",
         ],
       },
       {
-        title: "SEO 최적화 및 반응형 퍼블리싱",
+        title: "SEO 최적화",
         bullets: [
-          "메타태그, 사이트맵, 시맨틱 마크업 등을 정비해 PageSpeed(pagespeed.web.dev) 기준 성능 73점 달성 (주요 포털 사이트 평균 60~70점대 수준) 및 SEO 점검 개선",
+          "메타태그, 사이트맵, 시맨틱 마크업 정비로 PageSpeed(pagespeed.web.dev) 기준 검색엔진 최적화(SEO) 92점 달성 (메리츠화재 공식 보험상품몰 85점 대비 +7점)",
+        ],
+      },
+      {
+        title: "반응형 UI/UX 퍼블리싱",
+        bullets: [
           "디자인팀과 협업해 PC/모바일 UI/UX 개선",
         ],
       },
