@@ -287,7 +287,7 @@ export const careers: Career[] = [
     employmentType: "정규직",
     period: "2024.05 ~ 2024.10",
     summary:
-      "키오스크 소프트웨어를 개발, 사내 ERP를 고도화, 개발부터 사용자 매뉴얼 작성, 클라이언트 기술지원까지 제품 전 과정을 담당.",
+      "키오스크 소프트웨어 개발, 사내 ERP 고도화, 사용자 매뉴얼 작성, 클라이언트 기술지원까지 제품 전 과정을 담당.",
     duties: [
       "Tech Lead",
       "Kiosk 개발",
@@ -654,7 +654,7 @@ export const projects: Project[] = [
         bullets: [
           "네이버 스페셜 DA 광고(2시간 집행)에 대비해 기존 단독 호스팅에서 Scale-up 대신 EC2 Auto Scaling Group(ASG) Scale-out 구조로 전환, 단기 집중 트래픽 구간 약 230,000 Request 처리",
           "유입 로그 적재, 카카오 싱크 콜백, 이벤트 신청, 선착순 쿠폰 발급 API 등 이벤트 참여 흐름의 연쇄 요청으로 서버 확장 시 DB 커넥션이 급증하는 병목을 Apache JMeter 부하 테스트로 확인하고, 최대 서버 대수를 고려한 커넥션 풀 재조정과 RDS Aurora 도입",
-          "AWS CloudWatch 모니터링 기준 스페셜 DA 광고 집행(2시간) 동안 서비스 중단 및 5xx 장애 없이 운영, 평상시 소형 인스턴스 운영으로 월 인프라 비용 약 40% 절감 (월 110만원 -> 65만원)",
+          "AWS CloudWatch 모니터링 기준 스페셜 DA 광고 집행(2시간) 동안 서비스 중단 및 5xx 장애 없이 운영, 평상시 소형 인스턴스 운영으로 월 인프라 비용 약 40% 절감 (월 110만 원 -> 65만 원)",
         ],
       },
       {
@@ -695,7 +695,7 @@ export const projects: Project[] = [
     title: "키움에셋플래너 DB Gathering 사이트 / CRM 개발 및 유지보수",
     company: "엠플랜잇",
     summary:
-      "랜딩 페이지로 유입된 고객 상담 데이터를 금융권 보안 기준에 맞춰 기간계 CRM으로 실시간 연계하고, 매체별 전환 성과 측정과 검색 노출 개선을 수행.",
+      "랜딩 페이지를 통해 접수된 고객 상담 데이터를 금융권 보안 기준에 맞춰 기간계 CRM으로 실시간 연계하고, 매체별 전환 성과 측정과 검색 노출 개선을 수행.",
     links: [{ label: "키움", url: "https://www.kiwoomapmall.com" }],
     tasks: [
       {
@@ -773,7 +773,7 @@ export const projects: Project[] = [
       "주요 보험사 공식 다이렉트몰 웹 서비스 운영 및 보안 SM 업무\n(흥국생명 / 한화손보 / 롯데손보)",
     company: "엠플랜잇",
     summary:
-      "금융권 보안 기준이 적용되는 주요 보험사 다이렉트몰 3곳을 안정적으로 운영하며, 정기 보안 감사 및 악성 트래픽 대응과 검색 노출, 신청 전환율 개선을 수행.",
+      "금융권 보안 기준이 적용되는 주요 보험사 다이렉트몰 3곳을 안정적으로 운영하며, 정기 보안 감사 및 악성 트래픽 대응과 웹 접근성, 검색 노출, 신청 전환율 개선을 수행.",
     links: [
       { label: "흥국생명", url: "https://www.heungkukdirect.com" },
       { label: "한화손보", url: "https://www.hwgi.kr" },
@@ -816,6 +816,12 @@ export const projects: Project[] = [
         title: "전환율 개선 UI/UX 작업",
         bullets: [
           "전환율 하락 구간마다 신청 화면 레이아웃, 버튼, 안내 문구를 개편하고 A/B 테스트로 전환율 비교 검증",
+        ],
+      },
+      {
+        title: "웹 접근성 개선",
+        bullets: [
+          "tabindex 기반 키보드 포커스 이동 제어 및 시맨틱 마크업 정비를 통한 웹 접근성 개선",
         ],
       },
     ],
