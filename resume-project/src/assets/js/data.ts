@@ -749,21 +749,25 @@ export const projects: Project[] = [
     title: "용인공원 아너스톤 유지보수",
     company: "엠플랜잇",
     summary:
-      "운영 중인 Windows(IIS) 기반 웹 서비스 관리와 외부 CRM 실시간 연동을 지원하고, 모바일 및 인앱 브라우저 크로스 브라우징 대응과 UI 퍼블리싱 유지보수를 수행.",
+      "Windows(IIS) 기반 웹 서비스 운영과 외부 CRM 실시간 API 연동을 담당하며, 신규 콘텐츠 퍼블리싱 및 PC/모바일 UI 유지보수를 수행.",
     links: [{ label: "용인공원", url: "https://www.yongin-park.com" }],
     tasks: [
       {
-        title: "윈도우 서버 운영 및 외부 CRM API 연동",
+        title: "외부 CRM API 연동",
         bullets: [
-          "IIS 웹 서버 모니터링, SSL 인증서 갱신, 정기 백업 관리 및 장애 대응/트러블슈팅 수행",
-          "상담 신청 시 외부 CRM 업체 REST API 규격에 맞춰 고객 데이터를 실시간 전송하는 연동 모듈 구현",
+          "상담 신청 시 외부 CRM 업체가 제공한 REST API 규격에 맞춰 고객 데이터를 실시간 전송하도록 API 연동",
         ],
       },
       {
-        title: "PC/모바일 UI 유지보수 및 오류 개선",
+        title: "윈도우(IIS) 서버 운영 및 장애 대응",
+        bullets: [
+          "IIS 웹 서버 모니터링, SSL 인증서 갱신, 정기 백업 관리를 통해 장애 없이 안정적으로 서비스 운영",
+        ],
+      },
+      {
+        title: "PC/모바일 UI 퍼블리싱 및 유지보수",
         bullets: [
           "클라이언트 요청에 따른 신규 페이지, 배너, 안내 콘텐츠 퍼블리싱 및 기존 화면 UI 수정",
-          "모바일 브라우저 환경에서 발생하는 레이아웃 깨짐 및 상담 폼 동작 오류 수정",
         ],
       },
     ],
