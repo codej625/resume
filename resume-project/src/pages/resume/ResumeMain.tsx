@@ -229,7 +229,7 @@ export default function ResumeMain() {
                 <Typography
                   key={paragraph}
                   variant="body1"
-                  sx={{ lineHeight: 1.8, mt: index === 0 ? 0 : "1.8em" }}
+                  sx={{ lineHeight: 1.8, mt: index === 0 ? 0 : 2 }}
                 >
                   {paragraph}
                 </Typography>
@@ -257,7 +257,7 @@ export default function ResumeMain() {
                 variant="h6"
                 component="h3"
                 sx={{
-                  mb: 2.5,
+                  mb: 1,
                   fontWeight: weight.medium,
                   wordBreak: "keep-all",
                 }}
@@ -270,7 +270,7 @@ export default function ResumeMain() {
                   variant="body1"
                   sx={{
                     lineHeight: 1.8,
-                    mt: index === 0 ? 0 : "1.8em",
+                    mt: index === 0 ? 0 : 2,
                     wordBreak: "keep-all",
                   }}
                 >
@@ -291,7 +291,7 @@ export default function ResumeMain() {
                   variant="h6"
                   component="h3"
                   sx={{
-                    mb: 2,
+                    mb: 1,
                     fontWeight: weight.medium,
                     wordBreak: "keep-all",
                   }}
@@ -300,28 +300,47 @@ export default function ResumeMain() {
                 </Typography>
                 <Typography
                   variant="body1"
-                  sx={{ lineHeight: 1.8, mb: 2.5, wordBreak: "keep-all" }}
+                  sx={{ lineHeight: 1.8, wordBreak: "keep-all" }}
                 >
                   {collaborationProcess.summary}
                 </Typography>
-                <Stack spacing={1} sx={{ mb: 2.5, pl: 1 }}>
-                  {collaborationProcess.steps.map((step, index) => (
+                <Stack spacing={0.5} sx={{ mt: 1, pl: 1 }}>
+                  {collaborationProcess.steps.map((step) => (
                     <Typography
                       key={step}
                       variant="body1"
                       sx={{
-                        lineHeight: 1.7,
-                        fontWeight: weight.medium,
+                        lineHeight: 1.8,
                         wordBreak: "keep-all",
                       }}
                     >
-                      {index + 1}. {step}
+                      - {step}
                     </Typography>
                   ))}
                 </Stack>
                 <Typography
                   variant="body1"
-                  sx={{ lineHeight: 1.8, wordBreak: "keep-all" }}
+                  sx={{ lineHeight: 1.8, mt: 2, wordBreak: "keep-all" }}
+                >
+                  {collaborationProcess.principlesIntro}
+                </Typography>
+                <Stack spacing={0.5} sx={{ mt: 1, pl: 1 }}>
+                  {collaborationProcess.principles.map((principle, index) => (
+                    <Typography
+                      key={principle}
+                      variant="body1"
+                      sx={{
+                        lineHeight: 1.8,
+                        wordBreak: "keep-all",
+                      }}
+                    >
+                      {index + 1}. {principle}
+                    </Typography>
+                  ))}
+                </Stack>
+                <Typography
+                  variant="body1"
+                  sx={{ lineHeight: 1.8, mt: 2, wordBreak: "keep-all" }}
                 >
                   {collaborationProcess.closing}
                 </Typography>
@@ -351,8 +370,8 @@ export default function ResumeMain() {
                     key={award.title}
                     sx={{
                       ...(index < awards.length - 1 && {
-                        pb: 2.5,
-                        mb: 2.5,
+                        pb: 3,
+                        mb: 3,
                         borderBottom: "1px solid",
                         borderColor: "divider",
                       }),
@@ -360,11 +379,22 @@ export default function ResumeMain() {
                   >
                     <Typography
                       variant="h6"
-                      sx={{ mb: 0.5, fontWeight: weight.medium }}
+                      sx={{
+                        mb: 1,
+                        fontWeight: weight.medium,
+                        wordBreak: "keep-all",
+                      }}
                     >
                       {award.title}
                     </Typography>
-                    <Typography variant="body1" sx={{ color: "text.secondary" }}>
+                    <Typography
+                      variant="body1"
+                      sx={{
+                        color: "text.secondary",
+                        lineHeight: 1.8,
+                        wordBreak: "keep-all",
+                      }}
+                    >
                       {award.details.map((detail, detailIndex) => (
                         <span key={detail}>
                           {detailIndex > 0 && <br />}
@@ -400,17 +430,31 @@ export default function ResumeMain() {
                     key={item.school}
                     sx={{
                       ...(index < educations.length - 1 && {
-                        pb: 2.5,
-                        mb: 2.5,
+                        pb: 3,
+                        mb: 3,
                         borderBottom: "1px solid",
                         borderColor: "divider",
                       }),
                     }}
                   >
-                    <Typography variant="h6" sx={{ fontWeight: weight.medium }}>
+                    <Typography
+                      variant="h6"
+                      sx={{
+                        mb: 1,
+                        fontWeight: weight.medium,
+                        wordBreak: "keep-all",
+                      }}
+                    >
                       {item.school}
                     </Typography>
-                    <Typography variant="body1" sx={{ color: "text.secondary" }}>
+                    <Typography
+                      variant="body1"
+                      sx={{
+                        color: "text.secondary",
+                        lineHeight: 1.8,
+                        wordBreak: "keep-all",
+                      }}
+                    >
                       {item.detail}
                     </Typography>
                     {/* {item.period && (

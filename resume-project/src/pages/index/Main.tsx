@@ -271,7 +271,7 @@ export default function Main() {
                 {sectionTitles.skills}
               </Typography>
               <Stack
-                spacing={2.5}
+                spacing={3}
                 sx={{
                   "@media print": {
                     display: "block",
@@ -294,20 +294,31 @@ export default function Main() {
                       variant="h6"
                       component="h3"
                       sx={{
-                        mb: 0.5,
+                        mb: 1,
                         color: "text.primary",
                         fontWeight: weight.medium,
+                        wordBreak: "keep-all",
                       }}
                     >
                       {group.title}
                     </Typography>
-                    <Box sx={{ pl: 2 }}>
+                    <Stack
+                      spacing={0.5}
+                      sx={{
+                        pl: 1,
+                        "@media print": {
+                          display: "block",
+                          "& > :not(style) ~ :not(style)": { mt: 0 },
+                        },
+                      }}
+                    >
                       {group.lines.map((line) => (
                         <Typography
                           key={line.text}
                           variant="body1"
                           sx={{
-                            lineHeight: 1.7,
+                            lineHeight: 1.8,
+                            wordBreak: "keep-all",
                             ...(line.emphasis && {
                               color: "text.secondary",
                               fontWeight: weight.medium,
@@ -317,7 +328,7 @@ export default function Main() {
                           {line.text}
                         </Typography>
                       ))}
-                    </Box>
+                    </Stack>
                   </Box>
                 ))}
               </Stack>

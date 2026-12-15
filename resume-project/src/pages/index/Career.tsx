@@ -109,15 +109,15 @@ function ProjectBlock({
       sx={{
         ...printAreaSx,
         ...(!isLast && {
-          pb: 2.5,
-          mb: 2.5,
+          pb: 3,
+          mb: 3,
           borderBottom: "1px solid",
           borderColor: "divider",
         }),
       }}
     >
       <Box sx={{ mb: 2 }}>
-        <Box sx={{ mt: "4px", mb: 2 }}>
+        <Box sx={{ mt: 0.5, mb: 1 }}>
           <Chip label={project.company} sx={companyChipSx} />
         </Box>
         {project.links?.length === 1 ? (
@@ -184,7 +184,7 @@ function ProjectBlock({
               display: "block",
               mt: 1,
               color: "text.secondary",
-              lineHeight: 1.7,
+              lineHeight: 1.8,
               fontWeight: weight.regular,
               wordBreak: "keep-all",
               overflowWrap: "anywhere",
@@ -194,10 +194,17 @@ function ProjectBlock({
           </Typography>
         )}
       </Box>
-      <Stack spacing={1.5} sx={{ pl: 2, ...printBlockSx }}>
+      <Stack spacing={2} sx={{ pl: 2, ...printBlockSx }}>
         {project.tasks.map((task, index) => (
           <Box key={task.title}>
-            <Typography variant="body1" sx={{ fontWeight: weight.medium }}>
+            <Typography
+              variant="body1"
+              sx={{
+                lineHeight: 1.8,
+                fontWeight: weight.medium,
+                wordBreak: "keep-all",
+              }}
+            >
               {index + 1}. {task.title}
             </Typography>
             {task.bullets.length > 0 && (
@@ -213,7 +220,7 @@ function ProjectBlock({
                         variant="body1"
                         sx={{
                           color: "text.secondary",
-                          lineHeight: 1.7,
+                          lineHeight: 1.8,
                           wordBreak: "keep-all",
                           overflowWrap: "anywhere",
                         }}
@@ -231,7 +238,7 @@ function ProjectBlock({
                               variant="body1"
                               sx={{
                                 color: "text.secondary",
-                                lineHeight: 1.7,
+                                lineHeight: 1.8,
                                 wordBreak: "keep-all",
                                 overflowWrap: "anywhere",
                               }}
@@ -275,8 +282,8 @@ export function Advisory() {
             sx={{
               ...printAreaSx,
               ...(index < advisories.length - 1 && {
-                pb: 2.5,
-                mb: 2.5,
+                pb: 3,
+                mb: 3,
                 borderBottom: "1px solid",
                 borderColor: "divider",
               }),
@@ -284,11 +291,18 @@ export function Advisory() {
           >
             <Typography
               variant="h6"
-              sx={{ mb: 0.5, fontWeight: weight.medium }}
+              sx={{ mb: 1, fontWeight: weight.medium, wordBreak: "keep-all" }}
             >
               {item.organization}
             </Typography>
-            <Typography variant="body1" sx={{ color: "text.secondary" }}>
+            <Typography
+              variant="body1"
+              sx={{
+                color: "text.secondary",
+                lineHeight: 1.8,
+                wordBreak: "keep-all",
+              }}
+            >
               {item.description} ({formatPeriod(item.period)})
             </Typography>
           </Box>
@@ -310,12 +324,21 @@ export default function Career() {
         bgcolor: "background.paper",
       }}
     >
-      <Typography variant="h5" component="h2" sx={sectionTitleSx}>
+      <Typography
+        variant="h5"
+        component="h2"
+        sx={{ ...sectionTitleSx, mb: 2 }}
+      >
         {sectionTitles.career}
       </Typography>
       <Typography
         variant="body1"
-        sx={{ color: "text.secondary", mb: 3, fontWeight: weight.regular }}
+        sx={{
+          color: "text.secondary",
+          mb: 3,
+          lineHeight: 1.8,
+          fontWeight: weight.regular,
+        }}
       >
         {sectionTitles.totalTenure} {totalTenure}
       </Typography>
@@ -326,8 +349,8 @@ export default function Career() {
             sx={{
               ...printAreaSx,
               ...(index < careers.length - 1 && {
-                pb: 2.5,
-                mb: 2.5,
+                pb: 3,
+                mb: 3,
                 borderBottom: "1px solid",
                 borderColor: "divider",
               }),
@@ -339,8 +362,9 @@ export default function Career() {
                 display: "flex",
                 alignItems: "center",
                 flexWrap: "wrap",
-                columnGap: "0.3rem",
+                columnGap: 0.5,
                 fontWeight: weight.medium,
+                wordBreak: "keep-all",
               }}
             >
               {career.company} ({career.period})
@@ -351,7 +375,9 @@ export default function Career() {
                 color: "text.secondary",
                 display: "block",
                 mt: 0.5,
+                lineHeight: 1.8,
                 fontWeight: weight.medium,
+                wordBreak: "keep-all",
               }}
             >
               {career.domain} · {career.department} {career.position} ·{" "}
@@ -363,7 +389,7 @@ export default function Career() {
                 display: "block",
                 mt: 0.5,
                 color: "text.secondary",
-                lineHeight: 1.7,
+                lineHeight: 1.8,
                 fontWeight: weight.regular,
                 wordBreak: "keep-all",
                 overflowWrap: "anywhere",
@@ -371,13 +397,13 @@ export default function Career() {
             >
               {career.summary}
             </Typography>
-            <Box sx={{ mt: 1.5, ...printBlockSx }}>
+            <Stack spacing={0.5} sx={{ mt: 1, pl: 1, ...printBlockSx }}>
               {career.duties.map((duty) => (
                 <Typography
                   variant="body1"
                   key={duty}
                   sx={{
-                    lineHeight: 1.7,
+                    lineHeight: 1.8,
                     fontWeight: weight.regular,
                     wordBreak: "keep-all",
                     overflowWrap: "anywhere",
@@ -386,14 +412,14 @@ export default function Career() {
                   - {duty}
                 </Typography>
               ))}
-            </Box>
+            </Stack>
             {career.resignationReason && (
-              <Box sx={{ mt: 1.5 }}>
+              <Box sx={{ mt: 2 }}>
                 <Typography
                   variant="body1"
                   sx={{
-                    mb: 0,
                     color: "text.secondary",
+                    lineHeight: 1.8,
                     fontWeight: weight.regular,
                   }}
                 >
@@ -402,7 +428,7 @@ export default function Career() {
                 <Typography
                   variant="body1"
                   sx={{
-                    lineHeight: 1.7,
+                    lineHeight: 1.8,
                     fontWeight: weight.regular,
                     wordBreak: "keep-all",
                     overflowWrap: "anywhere",
@@ -443,8 +469,9 @@ export function ServiceLaunch() {
                 display: "flex",
                 alignItems: "center",
                 flexWrap: "wrap",
-                columnGap: "0.3rem",
+                columnGap: 0.5,
                 fontWeight: weight.medium,
+                wordBreak: "keep-all",
               }}
             >
               {item.name} ({item.period})
@@ -455,7 +482,9 @@ export function ServiceLaunch() {
                 color: "text.secondary",
                 display: "block",
                 mt: 0.5,
+                lineHeight: 1.8,
                 fontWeight: weight.medium,
+                wordBreak: "keep-all",
               }}
             >
               {item.domain} · {item.role}
@@ -464,8 +493,9 @@ export function ServiceLaunch() {
               variant="body1"
               sx={{
                 display: "block",
+                mt: 0.5,
                 color: "text.secondary",
-                lineHeight: 1.7,
+                lineHeight: 1.8,
                 fontWeight: weight.regular,
                 wordBreak: "keep-all",
                 overflowWrap: "anywhere",
@@ -473,17 +503,22 @@ export function ServiceLaunch() {
             >
               {item.summary}
             </Typography>
-            <Box sx={{ mt: 1.5, ...printBlockSx }}>
+            <Stack spacing={0.5} sx={{ mt: 1, pl: 1, ...printBlockSx }}>
               {item.duties.map((duty) => (
                 <Typography
                   variant="body1"
                   key={duty}
-                  sx={{ lineHeight: 1.7, fontWeight: weight.regular }}
+                  sx={{
+                    lineHeight: 1.8,
+                    fontWeight: weight.regular,
+                    wordBreak: "keep-all",
+                    overflowWrap: "anywhere",
+                  }}
                 >
                   - {duty}
                 </Typography>
               ))}
-            </Box>
+            </Stack>
           </Box>
         ))}
       </Stack>
