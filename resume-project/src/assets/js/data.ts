@@ -866,7 +866,7 @@ export const projects: Project[] = [
     ],
   },
   {
-    title: "키딕 (KeyDig) 키워드 분석 솔루션 개발 (애드테크 은상 수상)",
+    title: "키딕 (KeyDig) 키워드 분석 솔루션 개발",
     company: "엠플랜잇",
     summary:
       "네이버 API와 검색 결과 크롤링 데이터를 수집해 통합하는 파이프라인을 구축하고, 배치 작업의 서버 비용과 유지보수 비용을 줄이기 위해 서버리스 구조(AWS Lambda)를 적용.",
