@@ -311,20 +311,6 @@ export default function ResumeMain() {
                 >
                   {aiJudgmentProcess.summary}
                 </Typography>
-                <Stack spacing={0.5} sx={{ mt: 1, pl: 1 }}>
-                  {aiJudgmentProcess.principles.map((principle) => (
-                    <Typography
-                      key={principle}
-                      variant="body1"
-                      sx={{
-                        lineHeight: 1.8,
-                        wordBreak: "keep-all",
-                      }}
-                    >
-                      - {principle}
-                    </Typography>
-                  ))}
-                </Stack>
                 <Typography
                   variant="body1"
                   sx={{ lineHeight: 1.8, mt: 2, wordBreak: "keep-all" }}
@@ -353,52 +339,19 @@ export default function ResumeMain() {
                 >
                   {sectionTitles.collaboration}
                 </Typography>
-                <Typography
-                  variant="body1"
-                  sx={{ lineHeight: 1.8, wordBreak: "keep-all" }}
-                >
-                  {collaborationProcess.summary}
-                </Typography>
-                <Stack spacing={0.5} sx={{ mt: 1, pl: 1 }}>
-                  {collaborationProcess.steps.map((step) => (
-                    <Typography
-                      key={step}
-                      variant="body1"
-                      sx={{
-                        lineHeight: 1.8,
-                        wordBreak: "keep-all",
-                      }}
-                    >
-                      - {step}
-                    </Typography>
-                  ))}
-                </Stack>
-                <Typography
-                  variant="body1"
-                  sx={{ lineHeight: 1.8, mt: 2, wordBreak: "keep-all" }}
-                >
-                  {collaborationProcess.principlesIntro}
-                </Typography>
-                <Stack spacing={0.5} sx={{ mt: 1, pl: 1 }}>
-                  {collaborationProcess.principles.map((principle, index) => (
-                    <Typography
-                      key={principle}
-                      variant="body1"
-                      sx={{
-                        lineHeight: 1.8,
-                        wordBreak: "keep-all",
-                      }}
-                    >
-                      {index + 1}. {principle}
-                    </Typography>
-                  ))}
-                </Stack>
-                <Typography
-                  variant="body1"
-                  sx={{ lineHeight: 1.8, mt: 2, wordBreak: "keep-all" }}
-                >
-                  {collaborationProcess.closing}
-                </Typography>
+                {collaborationProcess.paragraphs.map((paragraph, index) => (
+                  <Typography
+                    key={paragraph}
+                    variant="body1"
+                    sx={{
+                      lineHeight: 1.8,
+                      mt: index === 0 ? 0 : 2,
+                      wordBreak: "keep-all",
+                    }}
+                  >
+                    {paragraph}
+                  </Typography>
+                ))}
               </Box>
             </Paper>
 
