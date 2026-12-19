@@ -2,6 +2,7 @@ import { Box, Container, Typography, Stack, Link, Paper } from "@mui/material";
 import identificationPicture from "@/assets/img/identification_picture.jpg";
 import { fontWeight as weight } from "@/assets/css/font";
 import {
+  aiJudgmentProcess,
   awards,
   collaborationProcess,
   educations,
@@ -277,6 +278,60 @@ export default function ResumeMain() {
                   {paragraph}
                 </Typography>
               ))}
+
+              {/* AI 활용 및 판단 기준 */}
+              <Box
+                sx={{
+                  mt: 3,
+                  pt: 3,
+                  borderTop: "1px solid",
+                  borderColor: "divider",
+                }}
+              >
+                <Typography
+                  variant="h6"
+                  component="h3"
+                  sx={{
+                    mb: 1,
+                    fontWeight: weight.medium,
+                    wordBreak: "keep-all",
+                  }}
+                >
+                  {sectionTitles.aiJudgment}
+                </Typography>
+                <Typography
+                  variant="body1"
+                  sx={{ lineHeight: 1.8, wordBreak: "keep-all" }}
+                >
+                  {aiJudgmentProcess.context}
+                </Typography>
+                <Typography
+                  variant="body1"
+                  sx={{ lineHeight: 1.8, mt: 2, wordBreak: "keep-all" }}
+                >
+                  {aiJudgmentProcess.summary}
+                </Typography>
+                <Stack spacing={0.5} sx={{ mt: 1, pl: 1 }}>
+                  {aiJudgmentProcess.principles.map((principle) => (
+                    <Typography
+                      key={principle}
+                      variant="body1"
+                      sx={{
+                        lineHeight: 1.8,
+                        wordBreak: "keep-all",
+                      }}
+                    >
+                      - {principle}
+                    </Typography>
+                  ))}
+                </Stack>
+                <Typography
+                  variant="body1"
+                  sx={{ lineHeight: 1.8, mt: 2, wordBreak: "keep-all" }}
+                >
+                  {aiJudgmentProcess.closing}
+                </Typography>
+              </Box>
 
               {/* 협업 및 소통 방식 */}
               <Box
