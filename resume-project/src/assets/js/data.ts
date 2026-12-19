@@ -133,7 +133,7 @@ export const profile = {
 
 export const introductionParagraphs = [
   "기획부터 개발, 서버 환경 구축과 운영까지 전 과정을 아우르는 8년 차 풀스택 빌더 이진우입니다.",
-  "현재 공급망 보안 기업 쿤텍에 재직 중이며, MD 업무 플랫폼 RAD. 서비스를 런칭해 운영하고 있습니다.",
+  "현재 공급망 보안 기업 쿤텍에 재직 중이며, MD 업무 자동화 스타트업 RAD.의 자문 겸 CTO로 참여해 서비스를 런칭한 경험이 있습니다.",
   "이커머스, SI/SM, ERP, 키오스크, 공급망 보안 등 다양한 도메인 경험을 바탕으로 복잡한 비즈니스 요구사항을 정확히 조율하고 문제를 해결합니다.",
 ];
 
@@ -251,7 +251,7 @@ export const militaryService: LabeledValue[] = [
 export const advisories: Advisory[] = [
   {
     organization: "프로원",
-    period: "2026.02 ~ 2026.05",
+    period: "2026.03 ~ 2026.05",
     description: "온라인 전환 중개 플랫폼 운영",
   },
   {
@@ -368,14 +368,14 @@ export const serviceLaunches: ServiceLaunchItem[] = [
   {
     name: "RAD.",
     domain: "MD 플랫폼",
-    role: "CTO",
-    period: "2026.02 ~ 운영 중",
+    role: "자문 겸 CTO",
+    period: "2026.06 ~ 2026.11",
     summary:
       "상품 재고, 원가, 옵션을 한곳에서 관리하고 쇼핑몰 채널별 마진 계산과 스마트스토어 대량등록, 클라이언트 전자결재까지 한 흐름으로 처리하는 MD 업무 자동화 플랫폼.",
     duties: [
       "MD 업무 자동화 플랫폼 기획 (PM) 및 개발",
       "클라이언트 미팅 및 컨설팅",
-      "베어메탈 서버 및 인프라 구축/운영",
+      "베어메탈 서버 및 인프라 구축",
       "데이터베이스 ERD 설계 및 정규화",
       "웹 퍼블리싱 및 UX 기획",
     ],
