@@ -267,12 +267,12 @@ export const careers: Career[] = [
     company: "쿤텍",
     scale: "중소기업",
     domain: "공급망 보안",
-    department: "SCS 엔진 연구개발팀",
+    department: "보안분석기술연구팀",
     position: "선임 연구원",
     employmentType: "정규직",
     period: "2025.01 ~ 재직 중",
     summary:
-      "소프트웨어 구성 요소와 취약점을 SBOM 기반으로 분석하고 관리하는 공급망 보안 솔루션 AEZIZ와 SCS 엔진을 연구개발, 사이버작전사령부 탐색시제 프로젝트 PL과 보안 취약점 대응을 담당.",
+      "소프트웨어 구성 요소와 취약점을 SBOM 기반으로 분석하고 관리하는 공급망 보안 솔루션 AEZIZ와 자사 SBOM 엔진을 연구개발, 사이버작전사령부 탐색시제 프로젝트 PL과 보안 취약점 대응을 담당.",
     duties: [
       "사이버작전사령부 탐색시제 프로젝트 PL",
       "사이버작전사령부 탐색시제 프로젝트 보안 취약점 대응",
