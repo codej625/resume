@@ -219,7 +219,7 @@ export const awards: Award[] = [
   {
     title: "애드테크 은상 (2022.12)",
     details: [
-      "AI기술을 활용한 디지털마케팅플랫폼, KeyDig",
+      "AI 기술을 활용한 디지털 마케팅 플랫폼, KeyDig",
       "(사)한국디지털광고협회",
     ],
   },
@@ -298,7 +298,7 @@ export const careers: Career[] = [
       "클라이언트 기술지원",
     ],
     resignationReason:
-      "- 급성 녹내장 수술로 인한 건강상 사유 -> 수술 이후 회복완료",
+      "- 급성 녹내장 수술로 인한 건강상 사유 -> 수술 이후 회복 완료",
   },
   {
     company: "엠플랜잇",
@@ -317,7 +317,7 @@ export const careers: Career[] = [
       "보안 감사 대응",
       "클라우드 / 서버 관리",
     ],
-    resignationReason: "- 근무 조건을 개선하기 위해",
+    resignationReason: "- 근무 환경 및 처우 개선",
   },
   {
     company: "컴퓨존",
@@ -336,7 +336,7 @@ export const careers: Career[] = [
       "배포 점검 / 변경 영향도 분석",
       "장애 대응 및 시스템 상태 모니터링",
     ],
-    resignationReason: "- 다양한 도메인 경험을 쌓기 위해",
+    resignationReason: "- 다양한 도메인 경험 확장",
   },
 ];
 
