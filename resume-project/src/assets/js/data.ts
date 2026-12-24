@@ -642,7 +642,7 @@ export const projects: Project[] = [
         bullets: [
           "기관 내부망 방화벽 및 서버실 네트워크 환경에 맞춘 단말기-서버 통신 세팅 및 하드웨어 연동",
           "기존 서버실에 Java 1.7 기반 서비스가 운영 중인 환경에서 전역 설정 충돌 없이 Java 11 실행 경로를 별도 지정해 JAR 애플리케이션 독립 구동",
-          "SQL Server 2008의 구버전 인증서 문제로 커넥션 문제가 발생하여, Java 11의 java.security 설정을 수정해 해결",
+          "기관 데이터베이스(SQL Server 2008)의 구버전 인증서 문제로 커넥션이 실패하여, Java 11의 java.security 설정을 수정해 해결",
         ],
       },
     ],
