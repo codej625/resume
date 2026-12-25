@@ -1,7 +1,7 @@
 import { Box, Container, Typography, Stack, Link, Paper } from "@mui/material";
 import identificationPicture from "@/assets/img/identification_picture.jpg";
 import Career, {
-  Advisory,
+  // Advisory,
   Projects,
   ServiceLaunch,
 } from "@/pages/index/Career";
@@ -389,7 +389,9 @@ export default function Main() {
             </Paper>
             */}
 
+            {/* 자문 / 컨설팅
             <Advisory />
+            */}
 
             {/* 학력
             <Paper
